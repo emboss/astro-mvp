@@ -1,0 +1,99 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="About - Professional Portfolio">
+  <div class="about-content">
+    <h1>About Me</h1>
+
+    <section class="about-section">
+      <h2>Who I Am</h2>
+      <p>
+        I'm an IT freelancer specializing in building web solutions that are fast, maintainable, and
+        tailored to project requirements. I believe in making deliberate technology choices rather than
+        defaulting to trends.
+      </p>
+    </section>
+
+    <section class="about-section">
+      <h2>Philosophy</h2>
+      <p>
+        This website is a living example of my approach. The main site (this page) uses pure HTML, CSS,
+        and TypeScript with Astro—no framework bloat. The React demo page showcases how I work with modern
+        frameworks when they're the right choice.
+      </p>
+      <p>
+        I specialize in:
+      </p>
+      <ul class="skills-list">
+        <li>Building performant web applications</li>
+        <li>React and component-based architecture</li>
+        <li>TypeScript for maintainable code</li>
+        <li>Web Components and standards-based development</li>
+        <li>Full-stack development (frontend, backend, DevOps)</li>
+        <li>Architecture and system design</li>
+      </ul>
+    </section>
+
+    <section class="about-section">
+      <h2>This Site</h2>
+      <p>
+        Built with <strong>Astro</strong> (static site generation and partial hydration),
+        <strong>TypeScript</strong> (type safety), <strong>Web Components</strong> (where needed),
+        and <strong>React + Tailwind</strong> (on the demo page).
+      </p>
+      <p>
+        The tech stack demonstrates:
+      </p>
+      <ul class="skills-list">
+        <li>Zero unnecessary JavaScript on the main site</li>
+        <li>Optimal Core Web Vitals performance</li>
+        <li>Ability to work with and without frameworks</li>
+        <li>Modern web standards knowledge</li>
+      </ul>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  .about-content {
+    max-width: 800px;
+  }
+
+  .about-content h1 {
+    margin-bottom: 2rem;
+  }
+
+  .about-section {
+    margin-bottom: 3rem;
+  }
+
+  .about-section h2 {
+    color: var(--color-accent);
+    margin-bottom: 1rem;
+  }
+
+  .about-section p {
+    margin-bottom: 1rem;
+    line-height: 1.7;
+  }
+
+  .skills-list {
+    list-style: none;
+    padding-left: 0;
+  }
+
+  .skills-list li {
+    padding-left: 1.5rem;
+    margin-bottom: 0.5rem;
+    position: relative;
+  }
+
+  .skills-list li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--color-accent);
+    font-weight: bold;
+  }
+</style>

@@ -1,0 +1,394 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Web Components Demo - Professional Portfolio">
+  <script>
+    import { ToggleButton } from '../components/ToggleButton';
+  </script>
+
+  <div class="demo-content">
+    <h1>Web Components Demo</h1>
+    <p class="intro-text">
+      This page demonstrates pure Web Component development using native browser APIs.
+      No frameworks, no build tools required—just HTML, CSS, and JavaScript following web standards.
+    </p>
+
+    <section class="demo-section">
+      <h2>Interactive Web Components</h2>
+      <div class="component-grid">
+        <div class="component-card">
+          <toggle-button label="Feature Toggle 1"></toggle-button>
+        </div>
+        <div class="component-card">
+          <toggle-button label="Feature Toggle 2"></toggle-button>
+        </div>
+        <div class="component-card">
+          <toggle-button label="Feature Toggle 3"></toggle-button>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo-section">
+      <h2>How It Works</h2>
+      <div class="explanation-grid">
+        <div class="explanation-card">
+          <h3>Shadow DOM</h3>
+          <p>
+            Web Components use Shadow DOM to encapsulate styles and markup. Each component has its own
+            isolated DOM tree, preventing style conflicts and ensuring true reusability.
+          </p>
+        </div>
+        <div class="explanation-card">
+          <h3>Custom Elements</h3>
+          <p>
+            The <code>&lt;toggle-button&gt;</code> element is a custom HTML element defined using
+            <code>customElements.define()</code>. Browsers treat it just like any native HTML element.
+          </p>
+        </div>
+        <div class="explanation-card">
+          <h3>Zero Dependencies</h3>
+          <p>
+            This component uses only native browser APIs. No frameworks, no libraries, no build tools.
+            Just pure JavaScript, CSS, and Web Standards that work in all modern browsers.
+          </p>
+        </div>
+        <div class="explanation-card">
+          <h3>Encapsulation & Reusability</h3>
+          <p>
+            Each Web Component is a self-contained unit. Styles, DOM, and behavior are all encapsulated,
+            making them truly portable and reusable across projects and frameworks.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo-section">
+      <h2>Code Example</h2>
+      <div class="code-block">
+        <pre><code>{`// Define the component
+export class ToggleButton extends HTMLElement {
+  connectedCallback() {
+    // Attach Shadow DOM
+    this.attachShadow({ mode: 'open' });
+    // Render markup and styles
+    this.render();
+  }
+}
+
+// Register globally
+customElements.define('toggle-button', ToggleButton);
+
+// Use anywhere
+<toggle-button label="My Toggle"></toggle-button>`}</code></pre>
+      </div>
+    </section>
+
+    <section class="demo-section">
+      <h2>Why Web Components?</h2>
+      <div class="info-box">
+        <h3>The Case for Web Standards</h3>
+        <ul class="reasons-list">
+          <li>
+            <strong>No Framework Lock-in</strong>
+            <p>Web Components work with any framework (React, Vue, Svelte) or no framework at all.</p>
+          </li>
+          <li>
+            <strong>Native Browser APIs</strong>
+            <p>Custom Elements, Shadow DOM, and HTML Templates are standardized, browser-native features.</p>
+          </li>
+          <li>
+            <strong>Reduced Bundle Size</strong>
+            <p>No framework overhead. Just the JavaScript code needed for your component.</p>
+          </li>
+          <li>
+            <strong>Perfect Encapsulation</strong>
+            <p>Shadow DOM ensures styles and DOM are truly isolated. No CSS namespace pollution.</p>
+          </li>
+          <li>
+            <strong>Future-Proof</strong>
+            <p>Web Components are standardized and part of the web platform. They won't become obsolete.</p>
+          </li>
+          <li>
+            <strong>Easy to Test</strong>
+            <p>Web Components are just HTML elements. No special testing frameworks needed.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="demo-section">
+      <h2>Comparison: Three Approaches</h2>
+      <div class="comparison-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Aspect</th>
+              <th>No Framework (This Site)</th>
+              <th>Web Components</th>
+              <th>React</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Bundle Size</strong></td>
+              <td>~0KB JS</td>
+              <td>~2-5KB JS</td>
+              <td>~40KB+ JS</td>
+            </tr>
+            <tr>
+              <td><strong>Encapsulation</strong></td>
+              <td>Manual CSS scoping</td>
+              <td>Shadow DOM (automatic)</td>
+              <td>CSS modules or libs</td>
+            </tr>
+            <tr>
+              <td><strong>Reusability</strong></td>
+              <td>Framework-specific</td>
+              <td>Universal (any framework)</td>
+              <td>React ecosystem only</td>
+            </tr>
+            <tr>
+              <td><strong>Learning Curve</strong></td>
+              <td>Minimal (HTML/CSS/JS)</td>
+              <td>Moderate (Web APIs)</td>
+              <td>Steep (React concepts)</td>
+            </tr>
+            <tr>
+              <td><strong>Best For</strong></td>
+              <td>Static content, blogs</td>
+              <td>Reusable UI components</td>
+              <td>Complex interactive apps</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="demo-section cta-section">
+      <h2>The Right Tool for Every Job</h2>
+      <p>
+        This portfolio demonstrates expertise across all three approaches. Use Web Components for portable UI libraries,
+        React for complex interactive features, and plain HTML/CSS for fast, lightweight pages.
+      </p>
+      <div class="cta-buttons">
+        <a href="/" class="btn btn-primary">Back to Home</a>
+        <a href="/react-demo" class="btn btn-secondary">View React Demo</a>
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  .demo-content {
+    max-width: 900px;
+  }
+
+  .demo-content h1 {
+    margin-bottom: 1rem;
+  }
+
+  .intro-text {
+    font-size: 1.1rem;
+    color: #6b7280;
+    margin-bottom: 2rem;
+  }
+
+  .demo-section {
+    margin: 3rem 0;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .demo-section:last-child {
+    border-bottom: none;
+  }
+
+  .demo-section h2 {
+    color: var(--color-accent);
+    margin-bottom: 1.5rem;
+  }
+
+  .component-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+  }
+
+  .component-card {
+    padding: 2rem;
+    background-color: #f9fafb;
+    border: 1px solid var(--color-border);
+    border-radius: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 150px;
+  }
+
+  .explanation-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .explanation-card {
+    padding: 1.5rem;
+    background-color: #f9fafb;
+    border: 1px solid var(--color-border);
+    border-radius: 0.5rem;
+    transition: box-shadow 0.2s ease;
+  }
+
+  .explanation-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  .explanation-card h3 {
+    color: var(--color-accent);
+    margin-bottom: 0.5rem;
+  }
+
+  .explanation-card p {
+    font-size: 0.95rem;
+    color: #6b7280;
+  }
+
+  .explanation-card code {
+    background-color: white;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    font-family: 'Monaco', 'Courier New', monospace;
+    font-size: 0.9rem;
+  }
+
+  .code-block {
+    background-color: #1f2937;
+    color: #f3f4f6;
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    overflow-x: auto;
+    font-family: 'Monaco', 'Courier New', monospace;
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .code-block pre {
+    margin: 0;
+  }
+
+  .info-box {
+    background-color: #eff6ff;
+    border-left: 4px solid var(--color-accent);
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+  }
+
+  .info-box h3 {
+    color: var(--color-accent);
+    margin-bottom: 1rem;
+  }
+
+  .reasons-list {
+    list-style: none;
+    padding-left: 0;
+  }
+
+  .reasons-list li {
+    margin-bottom: 1.5rem;
+    padding-left: 0;
+  }
+
+  .reasons-list strong {
+    color: var(--color-accent);
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+
+  .reasons-list p {
+    color: #6b7280;
+    margin: 0;
+    font-size: 0.95rem;
+  }
+
+  .comparison-table {
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+  }
+
+  thead {
+    background-color: #f3f4f6;
+  }
+
+  th, td {
+    padding: 1rem;
+    text-align: left;
+    border: 1px solid var(--color-border);
+  }
+
+  th {
+    font-weight: 600;
+    color: var(--color-accent);
+  }
+
+  tbody tr:hover {
+    background-color: #f9fafb;
+  }
+
+  .cta-section {
+    text-align: center;
+  }
+
+  .cta-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    border: 2px solid transparent;
+  }
+
+  .btn-primary {
+    background-color: var(--color-accent);
+    color: white;
+  }
+
+  .btn-primary:hover {
+    background-color: var(--color-accent-hover);
+  }
+
+  .btn-secondary {
+    background-color: transparent;
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+
+  .btn-secondary:hover {
+    background-color: var(--color-accent);
+    color: white;
+  }
+
+  @media (max-width: 768px) {
+    table {
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 0.75rem;
+    }
+  }
+</style>
